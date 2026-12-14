@@ -59,7 +59,7 @@ const SHOTS=[
  const pg=await ctx.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));
  await pg.addInitScript(FREEZE);
  await pg.goto(`http://127.0.0.1:${PORT}/index.html`);await pg.evaluate(()=>document.fonts.ready);await pg.waitForTimeout(2500);
- await pg.addStyleTag({content:'#pwa-banner,#pwa-install-banner,#ios-modal,#toast,.toast,#toastMsg{display:none!important}'});
+ await pg.addStyleTag({content:'.mm-hdr{position:static!important}#pwa-banner,#pwa-install-banner,#ios-modal,#toast,.toast,#toastMsg{display:none!important}'});
  await pg.evaluate(HELP);
  const ex={};const meta={};
  for(const S of SHOTS){
@@ -91,7 +91,7 @@ const SHOTS=[
  const mctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,serviceWorkers:'block',isMobile:true,hasTouch:true});await setup(mctx);
  const mp=await mctx.newPage();await mp.addInitScript(FREEZE);
  await mp.goto(`http://127.0.0.1:${PORT}/index.html`);await mp.waitForTimeout(2500);
- await mp.addStyleTag({content:'#pwa-banner,#pwa-install-banner,#ios-modal,#toast,.toast,#toastMsg{display:none!important}'});await mp.evaluate(HELP);await mp.evaluate('__A()');await mp.waitForTimeout(600);
+ await mp.addStyleTag({content:'.mm-hdr{position:static!important}#pwa-banner,#pwa-install-banner,#ios-modal,#toast,.toast,#toastMsg{display:none!important}'});await mp.evaluate(HELP);await mp.evaluate('__A()');await mp.waitForTimeout(600);
  await mp.screenshot({path:path.join(out,'s22_mobile_main.png')});meta['s22_mobile_main']={w:390,h:844,marks:[]};
  await mp.evaluate(()=>{document.getElementById('pipeSizeHero').scrollIntoView({block:'start'});});await mp.waitForTimeout(500);
  await mp.screenshot({path:path.join(out,'s23_mobile_result.png')});meta['s23_mobile_result']={w:390,h:844,marks:[]};
