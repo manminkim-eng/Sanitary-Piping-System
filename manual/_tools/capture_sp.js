@@ -30,7 +30,7 @@ window.__ex=()=>{const R=STATE.result;const D=x=>x?{load:x.load,per:x.perFloor,n
 window.__tables=()=>({ipc:IPC_DEMAND,t414:T414,t415:T415,dn:DN_DRAIN,fix:FIXTURES.map(f=>({id:f.id,nm:f.nm,ws:f.ws,fv:f.fv,pmin:f.pmin,trap:f.trap,dsrc:f.dsrc,d:['gen','pub','apt','house'].map(c=>fixtureDfu(f,c))}))});`;
 const SHOTS=[
  {id:'s01_overview',pre:"__A()",clip:'viewport',m:[['.tab-bar-inner','작업 탭'],['.sum-bar','요약 스트립'],['#panel-calc .step-bar','진행 단계'],['card:STEP 1','STEP 1 건물 정보'],['#pipeSizeHero','결과 — 주관 관경 4종'],['.fab-wrap','초기화 · 설계기준 안내']]},
- {id:'s02_tabs',clip:'.hdr-shell',m:[['#tab-calc','관경 산정'],['#tab-stdtable','관경 표준표'],['#tab-guide','설계 기준'],['#tab-a4','A4 미리보기 · 출력'],['.tb-manual','매뉴얼'],['.hdr-right','근거 기준']]},
+ {id:'s02_tabs',clip:'.hdr-shell',m:[['#tab-calc','관경 산정'],['#tab-sew','오수량 · 정화조'],['#tab-stdtable','관경 표준표'],['#tab-guide','설계 기준'],['#tab-a4','A4 미리보기 · 출력'],['.tb-manual','매뉴얼'],['.hdr-right','근거 기준']]},
  {id:'s03_building',clip:'card:STEP 1',m:[['#inp-projname','공사명'],['#bldGrid .bld-card.sel','건축물 용도'],['#inp-floors','총 층수'],['#inp-floorht','층 높이'],['#sel-usage','사용 용도 구분(주거 · 공용)'],['#sel-supply','급수 방식']]},
  {id:'s04_fixture',clip:'card:STEP 2',m:[['.seg-ctrl','기구 분류 탭'],['#fixtureGrid .fx-fu-badge','기구별 WSFU · DFU'],['#fixtureGrid .fx-input','급수 수량'],['#fixtureGrid .fx-input[data-type="hot"]:not([disabled])','급탕 수량'],['up:#sumFuSupply|.cbox','부하단위 합계']]},
  {id:'s05_cond',clip:'card:STEP 3',m:[['#sel-mat-supply','급수 관재질(C값)'],['#inp-vel-supply','설계 유속 상한'],['#inp-pressure','급수원 압력'],['#inp-hwtemp','급탕 설정 온도'],['#sel-circ','환탕 배관'],['#inp-ventlen','통기수직관 길이(빈 칸 = 자동)'],['#p-ventlen','적용 길이'],['up:#p-topPressure|.cbox','자동 계산 파라미터']]},
@@ -50,6 +50,11 @@ const SHOTS=[
  {id:'s19_a4page',clip:'#a4Page',m:[['a4sub:0','1. 설계 개요'],['a4sub:1','2. 급수·급탕 수리 계산'],['a4sub:2','3. 부하단위 산정표'],['a4sub:3','4. 배수·통기 관경'],['a4sub:4','5. 설계 검토 의견']]},
  {id:'s20_var_apt',pre:"__B()",wait:800,clip:'#pipeSizeHero',union:'#flowDiagram',m:[['.psh-box.supply','급수 주관 — 세정탱크 곡선'],['.psh-box.vent','배수 수직관'],['#pressure-banner','최상층 수압 부족'],['#pressure-banner .nb.blue','공동주택 세대 수압 조절']]},
  {id:'s21_var_apt_drain',clip:'sec:2',post:"__A()",m:[['#tbl-drain-osu','오수 계통'],['#tbl-drain-jab','잡배수 계통'],['#tbl-drain tbody tr:nth-child(5)','건물배수수평주관']]},
+ {id:'s27_sew_input',pre:"__tab('sew');SEW.example();window.scrollTo(0,0);document.head.insertAdjacentHTML('beforeend','<style id=fabhide>.fab-wrap,.mm-proj-btn{visibility:hidden!important}</style>')",wait:700,clip:'card:① 처리구역',m:[['#sew-zone','처리구역 · 배수 방식'],['up:#sew-wc|.sew-chk','수세식 변기'],['up:#sew-ceilHome|.sew-chk','주택 올림'],['up:#sew-cmp|.sew-chk','전후 비교'],['#sew-ex','예제 넣기']]},
+ {id:'s32_sew_use',pre:"SEW.ST.now={rows:[SEW.row('shop',{a:'97.8'}),SEW.row('house',{ho:'1',r:'5'})],common:''};SEW.draw('now')",wait:400,clip:'card:② 건축물',m:[['#sew-now .sew-top','건축물 용도'],['#sew-now .sew-f','면적 · 호수 · 정원'],['#sew-now .sew-add','용도 추가'],['#sew-now [data-f="common"]','공용면적']]},
+ {id:'s28_sew_result',pre:"SEW.example()",clip:'up:#sew-hero|.card',m:[['#sew-hero .psh-box:nth-child(1)','1일 오수발생량'],['#sew-hero .psh-box:nth-child(2)','BOD 농도'],['#sew-hero .psh-box:nth-child(3)','정화조 처리대상인원'],['#sew-hero .psh-box:nth-child(4)','정화조 총유효용량'],['#sew-judge .nb','설치할 시설'],['#sew-tbl','용도별 산정표'],['#sew-rpt','계산서 보기']]},
+ {id:'s29_sew_a4',pre:"document.getElementById('sew-rpt').click();window.scrollTo(0,0)",wait:1200,clip:'#a4Page',m:[['a4sub:0','1. 산정 조건'],['a4sub:1','2. 용도별 산정'],['a4sub:2','3. 산정 결과'],['a4sub:3','4. 적용 기준']]},
+ {id:'s30_sew_cmp',pre:"__tab('sew');SEW.example();SEW.ST.cmp=true;SEW.ST.old={rows:[SEW.row('house',{ho:'1',r:'5'})],common:''};SEW.sync();SEW.draw('old')",wait:700,clip:'#sew-cmpbox .card',post:"document.getElementById('fabhide').remove();SEW.reset();SEW.setMode('pipe');__A()",m:[]},
  {id:"s25_proj_menu",pre:"__tab('calc');localStorage.setItem('MANMIN_PROJECT_V1',JSON.stringify({\"사업명\": \"만민 건축사 신사옥 신축공사 설계용역\", \"작성자\": \"김만민 건축사\", \"연면적\": \"12500\", \"지상층\": \"15\", \"지하층\": \"2\", \"updated\": \"2026-11-08 10:00\", \"from\": \"부하계산(RTS)\"}));window.scrollTo(0,0);document.querySelector('.mm-proj-btn').click()",wait:700,clip:'viewport',post:"document.querySelectorAll('.mm-proj-menu').forEach(e=>e.remove())",m:[[".mm-proj-btn", "「🏢 건물개요」 단추(오른쪽 아래)"], [".mm-proj-menu button[data-a=\"save\"]", "저장 — 지금 값 담기"], [".mm-proj-menu button[data-a=\"load\"]", "불러오기"], [".mm-proj-menu button[data-a=\"exp\"]", "파일로 내보내기(.json)"], [".mm-proj-menu button[data-a=\"imp\"]", "파일 가져오기"]]},
  {id:"s26_proj_load",pre:"(()=>{window.__mmK=['사업명','작성자','높이'];window.__mmB=__mmK.map(k=>MMProject.fields(k).map(e=>e.value));const __sv=(e,v)=>{const d=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');d.set.call(e,v);e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));};const e=MMProject.fields('사업명')[0];if(e)__sv(e,'');localStorage.setItem('MANMIN_PROJECT_V1',JSON.stringify({\"사업명\": \"만민 건축사 신사옥 신축공사 설계용역\", \"작성자\": \"김만민 건축사\", \"연면적\": \"12500\", \"지상층\": \"15\", \"지하층\": \"2\", \"updated\": \"2026-11-08 10:00\", \"from\": \"부하계산(RTS)\"}));MMProject.load();})()",wait:900,fixed:true,clip:'.mm-proj-dlg',post:"(()=>{document.querySelectorAll('.mm-proj-back').forEach(e=>e.remove());const __sv=(e,v)=>{const d=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');d.set.call(e,v);e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));};__mmK.forEach((k,i)=>MMProject.fields(k).forEach((e,j)=>{if(e.value!==__mmB[i][j])__sv(e,__mmB[i][j]);}));localStorage.removeItem('MANMIN_PROJECT_V1');})()",m:[[".mm-proj-dlg input[type=checkbox]", "체크한 항목만 채움(빈 칸은 체크된 채로)"], [".mm-proj-dlg .mm-proj-warn", "이미 입력된 칸 — 직접 체크해야 덮어씀"], [".mm-proj-dlg .mm-proj-ok", "채우기"]]},
 ];
@@ -68,6 +73,9 @@ const SHOTS=[
   if(S.id==='s01_overview')ex.A=await pg.evaluate('__ex()');
   if(S.id==='s01_overview')ex.tables=await pg.evaluate('__tables()');
   if(S.id==='s20_var_apt')ex.B=await pg.evaluate('__ex()');
+  if(S.id==='s28_sew_result')ex.sew=await pg.evaluate(()=>{const r=SEW.res;return {Q:r.R.Q,N:r.R.N,Nup:r.R.Nup,C:r.R.C,V:r.R.V,t:r.J.t,rows:r.R.rows.map(x=>({nm:x.u.nm,fQ:x.fQ,Q:x.Q,C:x.C,fN:x.fN,N:x.N}))};});
+  if(S.id==='s30_sew_cmp')ex.sewOld=await pg.evaluate(()=>{const r=SEW.res;return {Q:r.O.Q,Nup:r.O.Nup,V:r.O.V,t:r.JO.t};});
+  if(S.id==='s27_sew_input')ex.sewN=await pg.evaluate(()=>SEW.RAW.length);
   if(S.id==='s19_a4page')ex.A_a4=await pg.evaluate(()=>document.getElementById('a4Page').innerText.replace(/\s+/g,' '));
   const info=await pg.evaluate(({S,VW,VH})=>{
    const abs=e=>{const r=e.getBoundingClientRect();return {x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height};};
@@ -97,6 +105,8 @@ const SHOTS=[
  await mp.screenshot({path:path.join(out,'s23_mobile_result.png')});meta['s23_mobile_result']={w:390,h:844,marks:[]};
  await mp.evaluate(()=>{__tab('a4');window.scrollTo(0,0);});await mp.waitForTimeout(1200);
  await mp.screenshot({path:path.join(out,'s24_mobile_a4.png')});meta['s24_mobile_a4']={w:390,h:844,marks:[]};
+ await mp.evaluate(()=>{__tab('sew');SEW.example();window.scrollTo(0,0);});await mp.waitForTimeout(3500);
+ await mp.screenshot({path:path.join(out,'s31_mobile_sew.png')});meta['s31_mobile_sew']={w:390,h:844,marks:[]};
  ex.mobile=await mp.evaluate(()=>({page:document.documentElement.scrollWidth}));
  fs.writeFileSync(path.join(out,'_marks.json'),JSON.stringify(meta,null,1));fs.writeFileSync(path.join(out,'_example.json'),JSON.stringify(ex,null,1));
  const miss=[];Object.entries(meta).forEach(([k,v])=>v.marks.forEach(m=>{if(m.miss)miss.push(k+':'+m.miss);else if(m.x<0||m.y<0||m.x+m.w>100.5||m.y+m.h>100.5)miss.push(k+':OUT '+m.label+' '+m.x+','+m.y+','+m.w+','+m.h);}));
